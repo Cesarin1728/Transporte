@@ -18,9 +18,9 @@ services:
     depends_on:
       - mariadb
     ports:
-      - "8082:8082"   # Panel web Traccar
-      - "5023:5023"   # Puerto TCP para GPS NAVITX NAV21B (GT06)
-      - "5055:5055"   # Puerto HTTP OsmAnd (pruebas)
+      - "8082:8082" 
+      - "5023:5023"
+      - "5055:5055" 
     volumes:
       - ./traccar/traccar.xml:/opt/traccar/conf/traccar.xml:ro
       - traccar_logs:/opt/traccar/logs
