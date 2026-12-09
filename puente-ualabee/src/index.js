@@ -26,8 +26,7 @@ app.post('/trama-traccar', (req, res) => {
     }
 
     const vehicleId = String(device.name || '').trim();
-    const routeId = String(group?.name || 'SIN_RUTA').trim();
-
+    const routeId = String(device.attributes?.route_id || group?.name || 'SIN_RUTA').trim();
     if (!vehicleId || position.latitude == null || position.longitude == null) {
         return res.status(400).json({ status: 'ignored', reason: 'Datos incompletos' });
     }
