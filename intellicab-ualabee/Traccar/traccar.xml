@@ -13,7 +13,7 @@
     <entry key='status.timeout'>180</entry>
 
     <!-- Reenvío hacia el puente Node.js (apagado por ahora) -->
-    <entry key='forward.enable'>false</entry>
+    <entry key='forward.enable'>true</entry>
     <entry key='forward.type'>json</entry>
     <entry key='forward.url'>http://puente-ualabee:3000/trama-traccar</entry>
 </properties>
