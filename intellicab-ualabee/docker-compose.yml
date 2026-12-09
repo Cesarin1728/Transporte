@@ -1,0 +1,30 @@
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: intellicab_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: traccar
+      MYSQL_USER: CesarPruebas
+      MYSQL_PASSWORD: Localidades
+      MYSQL_ROOT_PASSWORD: root_pass_local
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  traccar:
+    image: traccar/traccar:latest
+    container_name: intellicab_traccar
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+    ports:
+      - "8082:8082"   # Panel web de Traccar
+      - "5023:5023"   # Puerto TCP para GPS NAVITX NAV21B (GT06)
+      - "5055:5055"   # Puerto HTTP OsmAnd (para pruebas locales)
+    volumes:
+      - ./traccar/traccar.xml:/opt/traccar/conf/traccar.xml:ro
+      - traccar_logs:/opt/traccar/logs
+
+volumes:
+  mariadb_data:
+  traccar_logs:
