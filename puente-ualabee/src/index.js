@@ -64,7 +64,8 @@ app.post('/trama-traccar', (req, res) => {
         bearing: Number(position.course || 0)
     };
 
-    bufferPosiciones.set(vehicleId, registroUalabee);
+    const bufferKey = `${routeId}|${vehicleId}`;
+    bufferPosiciones.set(bufferKey, registroUalabee);
     console.log(`[TRACCAR -> BUFFER] ${vehicleId} (${routeId}) | ${registroUalabee.latitude}, ${registroUalabee.longitude} | ${speedMs} m/s`);
 
     return res.status(200).json({ status: 'buffered' });
